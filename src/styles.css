@@ -1,0 +1,192 @@
+/* Design tokens and shared styles for the resume site. */
+
+/* Self-hosted fonts (no request to Google): installed from npm, bundled by the Angular build */
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/bricolage-grotesque';
+:root {
+  --bg: #0b0b0c;
+  --card: #131315;
+  --card-2: #17171a;
+  --well: #1a1a1d;
+  --line: #1f1f22;
+  --line-2: #26262a;
+  --line-hover: #2e2e33;
+  --text: #ededef;
+  --text-strong: #ffffff;
+  --muted: #a1a1aa;
+  --subtle: #8b8b93;
+  --accent: #7aa2ff;
+  --accent-hover: #a8c1ff;
+  --accent-soft: #1b2235;
+  --radius-lg: 28px;
+  --radius-md: 22px;
+  --radius-sm: 14px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-hover);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Layout */
+.page {
+  min-height: 100vh;
+  padding: 40px 32px 48px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.s12 { grid-column: span 12; }
+.s8 { grid-column: span 8; }
+.s4 { grid-column: span 4; }
+.s3 { grid-column: span 3; }
+
+/* Shared card look */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.3s ease, translate 0.3s var(--ease);
+}
+.card:hover {
+  border-color: var(--line-hover);
+}
+.card-pad {
+  padding: 40px;
+}
+.card-pad-sm {
+  padding: 32px;
+}
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.display {
+  font-family: var(--display);
+}
+
+/* Scroll progress line */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Live dot: sends out a soft ring (the ring is the ::after layer) */
+.live-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+
+/* Motion: off for people who ask for reduced motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes focus-in {
+  from { opacity: 0; filter: blur(10px); }
+  to { opacity: 1; filter: none; }
+}
+@keyframes ring {
+  0% { opacity: 0.5; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(3.4); }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro { animation: rise 0.8s var(--ease) both; }
+  .d2 { animation-delay: 0.08s; }
+  .d3 { animation-delay: 0.16s; }
+  .d4 { animation-delay: 0.22s; }
+  .d5 { animation-delay: 0.28s; }
+  .d6 { animation-delay: 0.34s; }
+  .focus-in { animation: focus-in 0.9s var(--ease) 0.15s both; }
+  .live-dot::after { animation: ring 2.4s ease-out infinite; }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .progress {
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Tablet and phone */
+@media (max-width: 900px) {
+  .page { padding: 16px 12px 32px; }
+  .s8, .s4, .s12 { grid-column: span 12; }
+  .s3 { grid-column: span 6; }
+  .card-pad, .card-pad-sm { padding: 24px; }
+}

@@ -1,0 +1,18 @@
+<div class="page">
+  <div class="progress" aria-hidden="true"></div>
+  <main class="grid">
+    <app-hero />
+    <app-profile-card />
+
+    @for (stat of stats; track stat.label; let i = $index) {
+      <app-stat-card [stat]="stat" [index]="i" />
+    }
+
+    <app-experience />
+    <app-stack />
+    <app-projects />
+    <app-education-recognition />
+    <app-skills />
+    <app-site-footer />
+  </main>
+</div>
